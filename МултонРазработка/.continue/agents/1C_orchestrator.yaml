@@ -1,0 +1,48 @@
+name: 1C-WMS-Dev-Stack
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Qwen3.8-Flash-Next (Architect & Agent)
+    provider: openai
+    model: qwen3.8-flash-next
+    apiBase: http://192.168.11.28:8080/v1
+    apiKey: not-needed
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 262144
+      maxTokens: 32768
+      temperature: 0.1
+    roles:
+      - chat
+      - edit
+      - apply
+
+  - name: Qwen2.5-Coder-7B (FIM Autocomplete)
+    provider: ollama
+    model: qwen2.5-coder:7b
+    apiBase: http://192.168.11.25:11434
+    roles:
+      - autocomplete
+
+mcpServers:
+  - name: 1c-platform-help
+    command: c:\Program Files\1C\1CE\components\axiom-jdk-full-17.0.16+12-x86_64\bin\java.exe
+    args:
+      - -Dfile.encoding=UTF-8
+      - -jar
+      - d:\WorkData\DBs\EDT_Projects\AI_Plugins\alkoleft_mcp-bsl-platform-context\mcp-bsl-context-0.3.2.jar
+      - --platform-path
+      - c:\Program Files\1cv8\8.3.27.2325
+
+  # 2. Живой workspace 1C:EDT (метаданные, формы, СКД, проверки)
+  - name: EDT.MCP
+    type: streamable-http
+    url: http://192.168.11.22:8765/mcp
+    requestOptions:
+      headers:
+        Authorization: "Bearer asjdlfjsa'dfasjd'fasdf/asdfsadjfkds"
+rules:
+  - Перед использованием методов платформы 1С 8.3.27 проверяй их точные сигнатуры и типы через 1c-platform-help.
+  - Перед изменением модулей конфигурации изучай метаданные, формы и граф вызовов через 1c-edt-workspace.
