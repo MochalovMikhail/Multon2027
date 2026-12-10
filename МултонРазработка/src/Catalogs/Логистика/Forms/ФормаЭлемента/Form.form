@@ -3106,9 +3106,29 @@
             <autoMaxHeight>true</autoMaxHeight>
             <wrap>true</wrap>
             <extendedEditMultipleValues>true</extendedEditMultipleValues>
+            <dropListButton>true</dropListButton>
+            <listChoiceMode>true</listChoiceMode>
             <chooseType>true</chooseType>
             <typeDomainEnabled>true</typeDomainEnabled>
             <textEdit>true</textEdit>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Размещение с коробки</value>
+              </presentation>
+              <value xsi:type="core:ReferenceValue">
+                <value>Enum.ВариантыПополненияТовара.EnumValue.ПополнениеСКоробки</value>
+              </value>
+            </choiceList>
+            <choiceList>
+              <presentation>
+                <key>ru</key>
+                <value>Размещение паллето-местом</value>
+              </presentation>
+              <value xsi:type="core:ReferenceValue">
+                <value>Enum.ВариантыПополненияТовара.EnumValue.ПополнениеПаллетоМестами</value>
+              </value>
+            </choiceList>
           </extInfo>
         </items>
         <items xsi:type="form:FormField">

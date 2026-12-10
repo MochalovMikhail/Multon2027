@@ -1898,6 +1898,7 @@
   <commonModules>CommonModule.омМоб_WSCheckBySSCCShipment</commonModules>
   <commonModules>CommonModule.омМоб_WSOperationInventory</commonModules>
   <commonModules>CommonModule.омМоб_WSOperationMovement</commonModules>
+  <commonModules>CommonModule.омМоб_WSOperationMovementByJobe</commonModules>
   <commonModules>CommonModule.омМоб_WSOperationPicking</commonModules>
   <commonModules>CommonModule.омМоб_WSOperationPlacing</commonModules>
   <commonModules>CommonModule.омМоб_WSOperationPlacingByJob</commonModules>

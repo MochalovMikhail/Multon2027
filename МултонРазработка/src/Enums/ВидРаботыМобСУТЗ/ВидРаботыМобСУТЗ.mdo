@@ -333,4 +333,12 @@
       <value>Разделение паллета по статусу Ютрэйс</value>
     </synonym>
   </enumValues>
+  <enumValues uuid="434193ab-6d86-43d0-81ea-c2395d2054fd">
+    <name>ПеремещениеПоСкладуПоЗаданию</name>
+    <synonym>
+      <key>ru</key>
+      <value>Перемещение по складу по заданию</value>
+    </synonym>
+    <comment>Перемещение по складу по зараннее созданному заданию</comment>
+  </enumValues>
 </mdclass:Enum>
