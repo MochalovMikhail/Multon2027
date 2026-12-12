@@ -1626,41 +1626,38 @@
 //	<СтруктПарам> - <Структура>  тип упаковки, по которому нужно создать структуру.
 //	<тзКодовВыгрузки> - <Массив,РезультатЗапроса,ТаблицаЗначений>  источник данных кодов маркировки.
 //
-//	Возвращаемое значение: Структура
+//	Возвращаемое значение: Строка
 //
-Функция СоставитьСтрокуINVENTORY_REPORT(СтруктПарам, тзКодовВыгрузки) Экспорт
+Функция СоставитьСтрокуINVENTORY_REPORT(СтруктПарам, тзКодовВыгрузки, СтруктВыгрузка) Экспорт
 
 	// 1. составление шапки файла: 
 	СтруктДокумент = Новый Структура();
-	СтруктДокумент.Вставить("messageId", 		Строка(Новый УникальныйИдентификатор()));
+	СтруктДокумент.Вставить("messageId", 		СтруктВыгрузка.ИдентификаторЗапроса);
 	СтруктДокумент.Вставить("operationType",	XMLСтрока(Перечисления.ТипыОперацийUTrace.INVENTORY_REPORT));
 	
-	//4. секция documentInfo:
-	documentInfo = Новый Структура();
-	documentInfo.Вставить("inventoryReportNumber",		Строка(Новый УникальныйИдентификатор())); 
-	documentInfo.Вставить("inventoryReportDate",		Формат(ТекущаяДата(),"ДФ=yyyy-MM-dd")); 
+	//2. секция documentInfo:
+	DocumentInfo = Новый Структура();
+	DocumentInfo.Вставить("inventoryReportNumber",		СтруктВыгрузка.ИдентификаторЗапроса); 
+	DocumentInfo.Вставить("inventoryReportDate",		Формат(ТекущаяДатаСеанса(),"ДФ=yyyy-MM-dd")); 
 	
-	operation_Body = Новый Структура();
-	operation_Body.Вставить("externalLocationId","3809"); //?????
-	operation_Body.Вставить("docNumber",			documentInfo.inventoryReportNumber);
-	operation_Body.Вставить("docDate",				documentInfo.inventoryReportDate);
-	operation_Body.Вставить("documentInfo",			documentInfo);
-	operation_Body.Вставить("codes",				Новый Массив());
+	//3. секция Operation_Body:
+	Operation_Body = Новый Структура();
+	Operation_Body.Вставить("externalLocationId","3809"); //?????
+	Operation_Body.Вставить("docNumber",			documentInfo.inventoryReportNumber);
+	Operation_Body.Вставить("docDate",				documentInfo.inventoryReportDate);
+	Operation_Body.Вставить("documentInfo",			documentInfo);
+	Operation_Body.Вставить("codes",				Новый Массив());
 	
 	СтруктДокумент.Вставить("operationBody",	operation_Body);
-	
-	// 2. получение таблицы для записи итогов работы модуля: 
-	//
+	// 4. получение таблицы для записи итогов работы модуля:
 	Для каждого стрТЗКМ Из тзКодовВыгрузки Цикл
 		Если СтрДлина(стрТЗКМ.КодДатаМатрикс)=18 Тогда// это ШК ПЭ
 			code = ПодготовкаSSCCПередВыгрузкой(СокрЛП(стрТЗКМ.КодДатаМатрикс));
 		Иначе
 			code = омРаботаСПаллетнымиЭтикетками.СформироватьШК_DataMatix(стрТЗКМ.Номенклатура,стрТЗКМ.КодДатаМатрикс);
-		КонецЕсли;
-		
+		КонецЕсли;	
 		СтруктДокумент.operationBody.codes.Добавить(code);		
 	КонецЦикла;	
-	
 	СтрокаJSON = МултонЩелково_ОбменССерверомUTrace.ЗначениеВJSON(СтруктДокумент);
 	
 	Возврат СтрокаJSON;

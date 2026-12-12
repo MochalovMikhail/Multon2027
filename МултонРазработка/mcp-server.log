@@ -1,11 +1,55 @@
-2026-12-02 10:33:25.804 [main] INFO  r.a.context.McpServerApplicationKt - Starting McpServerApplicationKt v0.3.2 using Java 17.0.16 with PID 7128 (D:\WorkData\DBs\EDT_Projects\AI_Plugins\alkoleft_mcp-bsl-platform-context\mcp-bsl-context-0.3.2.jar started by Mihail_vsl in d:\WorkData\DBs\EDT_Projects\MultonReturnOfGoods\МултонРазработка)
-2026-12-02 10:33:25.805 [main] DEBUG r.a.context.McpServerApplicationKt - Running with Spring Boot v3.5.3, Spring v6.2.8
-2026-12-02 10:33:25.806 [main] INFO  r.a.context.McpServerApplicationKt - The following 1 profile is active: "stdio"
-2026-12-02 10:33:26.649 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable tools capabilities, notification: true
-2026-12-02 10:33:26.711 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Registered tools: 5
-2026-12-02 10:33:26.712 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable resources capabilities, notification: true
-2026-12-02 10:33:26.712 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable prompts capabilities, notification: true
-2026-12-02 10:33:26.712 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable completions capabilities
-2026-12-02 10:33:26.828 [pool-2-thread-1] INFO  i.m.server.McpAsyncServer - Client initialize request - Protocol: 2025-11-25, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null], Info: Implementation[name=continue-client, version=1.0.0]
-2026-12-02 10:33:26.830 [pool-2-thread-1] WARN  i.m.server.McpAsyncServer - Client requested unsupported protocol version: 2025-11-25, so the server will suggest the 2024-11-05 version instead
-2026-12-02 10:33:26.945 [main] INFO  r.a.context.McpServerApplicationKt - Started McpServerApplicationKt in 1.481 seconds (process running for 1.97)
+2026-12-11 13:00:38.922 [main] INFO  r.a.context.McpServerApplicationKt - Starting McpServerApplicationKt v0.3.2 using Java 17.0.16 with PID 13848 (D:\WorkData\DBs\EDT_Projects\AI_Plugins\alkoleft_mcp-bsl-platform-context\mcp-bsl-context-0.3.2.jar started by Mihail_vsl in d:\WorkData\DBs\Multon\GitRepo\MainDeveloper\МултонРазработка)
+2026-12-11 13:00:38.929 [main] DEBUG r.a.context.McpServerApplicationKt - Running with Spring Boot v3.5.3, Spring v6.2.8
+2026-12-11 13:00:38.929 [main] INFO  r.a.context.McpServerApplicationKt - The following 1 profile is active: "stdio"
+2026-12-11 13:00:39.851 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable tools capabilities, notification: true
+2026-12-11 13:00:39.900 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Registered tools: 5
+2026-12-11 13:00:39.900 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable resources capabilities, notification: true
+2026-12-11 13:00:39.901 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable prompts capabilities, notification: true
+2026-12-11 13:00:39.901 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable completions capabilities
+2026-12-11 13:00:40.001 [pool-2-thread-1] INFO  i.m.server.McpAsyncServer - Client initialize request - Protocol: 2025-11-25, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null], Info: Implementation[name=continue-client, version=1.0.0]
+2026-12-11 13:00:40.005 [pool-2-thread-1] WARN  i.m.server.McpAsyncServer - Client requested unsupported protocol version: 2025-11-25, so the server will suggest the 2024-11-05 version instead
+2026-12-11 13:00:40.135 [main] INFO  r.a.context.McpServerApplicationKt - Started McpServerApplicationKt in 1.546 seconds (process running for 2.139)
+2026-12-11 13:13:12.961 [main] INFO  r.a.context.McpServerApplicationKt - Starting McpServerApplicationKt v0.3.2 using Java 17.0.16 with PID 19144 (D:\WorkData\DBs\EDT_Projects\AI_Plugins\alkoleft_mcp-bsl-platform-context\mcp-bsl-context-0.3.2.jar started by Mihail_vsl in d:\WorkData\DBs\Multon\GitRepo\MainDeveloper\МултонРазработка)
+2026-12-11 13:13:12.963 [main] DEBUG r.a.context.McpServerApplicationKt - Running with Spring Boot v3.5.3, Spring v6.2.8
+2026-12-11 13:13:12.964 [main] INFO  r.a.context.McpServerApplicationKt - The following 1 profile is active: "stdio"
+2026-12-11 13:13:14.191 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable tools capabilities, notification: true
+2026-12-11 13:13:14.308 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Registered tools: 5
+2026-12-11 13:13:14.308 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable resources capabilities, notification: true
+2026-12-11 13:13:14.309 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable prompts capabilities, notification: true
+2026-12-11 13:13:14.310 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable completions capabilities
+2026-12-11 13:13:14.501 [pool-2-thread-1] INFO  i.m.server.McpAsyncServer - Client initialize request - Protocol: 2025-11-25, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null], Info: Implementation[name=continue-client, version=1.0.0]
+2026-12-11 13:13:14.509 [pool-2-thread-1] WARN  i.m.server.McpAsyncServer - Client requested unsupported protocol version: 2025-11-25, so the server will suggest the 2024-11-05 version instead
+2026-12-11 13:13:14.693 [main] INFO  r.a.context.McpServerApplicationKt - Started McpServerApplicationKt in 2.411 seconds (process running for 3.129)
+2026-12-11 13:19:41.919 [main] INFO  r.a.context.McpServerApplicationKt - Starting McpServerApplicationKt v0.3.2 using Java 17.0.16 with PID 22976 (D:\WorkData\DBs\EDT_Projects\AI_Plugins\alkoleft_mcp-bsl-platform-context\mcp-bsl-context-0.3.2.jar started by Mihail_vsl in d:\WorkData\DBs\Multon\GitRepo\MainDeveloper\МултонРазработка)
+2026-12-11 13:19:41.920 [main] DEBUG r.a.context.McpServerApplicationKt - Running with Spring Boot v3.5.3, Spring v6.2.8
+2026-12-11 13:19:41.921 [main] INFO  r.a.context.McpServerApplicationKt - The following 1 profile is active: "stdio"
+2026-12-11 13:19:42.997 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable tools capabilities, notification: true
+2026-12-11 13:19:43.066 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Registered tools: 5
+2026-12-11 13:19:43.066 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable resources capabilities, notification: true
+2026-12-11 13:19:43.067 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable prompts capabilities, notification: true
+2026-12-11 13:19:43.067 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable completions capabilities
+2026-12-11 13:19:43.187 [pool-2-thread-1] INFO  i.m.server.McpAsyncServer - Client initialize request - Protocol: 2025-11-25, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null], Info: Implementation[name=continue-client, version=1.0.0]
+2026-12-11 13:19:43.192 [pool-2-thread-1] WARN  i.m.server.McpAsyncServer - Client requested unsupported protocol version: 2025-11-25, so the server will suggest the 2024-11-05 version instead
+2026-12-11 13:19:43.404 [main] INFO  r.a.context.McpServerApplicationKt - Started McpServerApplicationKt in 2.004 seconds (process running for 3.069)
+2026-12-11 13:23:21.404 [main] INFO  r.a.context.McpServerApplicationKt - Starting McpServerApplicationKt v0.3.2 using Java 17.0.16 with PID 19684 (D:\WorkData\DBs\EDT_Projects\AI_Plugins\alkoleft_mcp-bsl-platform-context\mcp-bsl-context-0.3.2.jar started by Mihail_vsl in d:\WorkData\DBs\Multon\GitRepo\MainDeveloper\МултонРазработка)
+2026-12-11 13:23:21.406 [main] DEBUG r.a.context.McpServerApplicationKt - Running with Spring Boot v3.5.3, Spring v6.2.8
+2026-12-11 13:23:21.407 [main] INFO  r.a.context.McpServerApplicationKt - The following 1 profile is active: "stdio"
+2026-12-11 13:23:22.614 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable tools capabilities, notification: true
+2026-12-11 13:23:22.703 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Registered tools: 5
+2026-12-11 13:23:22.703 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable resources capabilities, notification: true
+2026-12-11 13:23:22.703 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable prompts capabilities, notification: true
+2026-12-11 13:23:22.704 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable completions capabilities
+2026-12-11 13:23:22.854 [pool-2-thread-1] INFO  i.m.server.McpAsyncServer - Client initialize request - Protocol: 2025-11-25, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null], Info: Implementation[name=continue-client, version=1.0.0]
+2026-12-11 13:23:22.861 [pool-2-thread-1] WARN  i.m.server.McpAsyncServer - Client requested unsupported protocol version: 2025-11-25, so the server will suggest the 2024-11-05 version instead
+2026-12-11 13:23:23.033 [main] INFO  r.a.context.McpServerApplicationKt - Started McpServerApplicationKt in 2.158 seconds (process running for 3.189)
+2026-12-11 13:38:27.826 [main] INFO  r.a.context.McpServerApplicationKt - Starting McpServerApplicationKt v0.3.2 using Java 17.0.16 with PID 11088 (D:\WorkData\DBs\EDT_Projects\AI_Plugins\alkoleft_mcp-bsl-platform-context\mcp-bsl-context-0.3.2.jar started by Mihail_vsl in d:\WorkData\DBs\Multon\GitRepo\MainDeveloper\МултонРазработка)
+2026-12-11 13:38:27.828 [main] DEBUG r.a.context.McpServerApplicationKt - Running with Spring Boot v3.5.3, Spring v6.2.8
+2026-12-11 13:38:27.828 [main] INFO  r.a.context.McpServerApplicationKt - The following 1 profile is active: "stdio"
+2026-12-11 13:38:28.965 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable tools capabilities, notification: true
+2026-12-11 13:38:29.028 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Registered tools: 5
+2026-12-11 13:38:29.029 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable resources capabilities, notification: true
+2026-12-11 13:38:29.030 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable prompts capabilities, notification: true
+2026-12-11 13:38:29.030 [main] INFO  o.s.a.m.s.a.McpServerAutoConfiguration - Enable completions capabilities
+2026-12-11 13:38:29.167 [pool-2-thread-1] INFO  i.m.server.McpAsyncServer - Client initialize request - Protocol: 2025-11-25, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null], Info: Implementation[name=continue-client, version=1.0.0]
+2026-12-11 13:38:29.173 [pool-2-thread-1] WARN  i.m.server.McpAsyncServer - Client requested unsupported protocol version: 2025-11-25, so the server will suggest the 2024-11-05 version instead
+2026-12-11 13:38:29.337 [main] INFO  r.a.context.McpServerApplicationKt - Started McpServerApplicationKt in 1.991 seconds (process running for 2.98)

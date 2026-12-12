@@ -19,12 +19,35 @@ models:
       - edit
       - apply
 
-  - name: Qwen2.5-Coder-7B (FIM Autocomplete)
-    provider: ollama
-    model: qwen2.5-coder:7b
-    apiBase: http://192.168.11.25:11434
+  - name: Qwen2.5-Coder-7B (FIM)
+    provider: openai
+    model: qwen2.5-coder-7b
+    apiBase: http://192.168.11.28:8080/v1
+    apiKey: not-needed
     roles:
       - autocomplete
+    defaultCompletionOptions:
+      temperature: 0.1
+      maxTokens: 256
+      stop:
+        - "<|endoftext|>"
+        - "<|fim_prefix|>"
+        - "<|fim_middle|>"
+        - "<|fim_suffix|>"
+        - "<|fim_pad|>"
+        - "<|repo_name|>"
+        - "<|file_sep|>"
+        - "<|im_start|>"
+        - "<|im_end|>"
+    promptTemplates:
+      autocomplete: |
+        <|fim_prefix|>{{{prefix}}}<|fim_suffix|>{{{suffix}}}<|fim_middle|>
+    autocompleteOptions:
+      maxPromptTokens: 4096
+      debounceDelay: 350
+      prefixPercentage: 0.75
+      maxSuffixPercentage: 0.25
+      onlyMyCode: true
 
 mcpServers:
   - name: 1c-platform-help
@@ -35,14 +58,42 @@ mcpServers:
       - d:\WorkData\DBs\EDT_Projects\AI_Plugins\alkoleft_mcp-bsl-platform-context\mcp-bsl-context-0.3.2.jar
       - --platform-path
       - c:\Program Files\1cv8\8.3.27.2325
-
-  # 2. Живой workspace 1C:EDT (метаданные, формы, СКД, проверки)
-  - name: EDT.MCP
+  
+  - name: AI EDT
     type: streamable-http
-    url: http://192.168.11.22:8765/mcp
+    url: http://192.168.11.22:12250/mcp
     requestOptions:
       headers:
-        Authorization: "Bearer asjdlfjsa'dfasjd'fasdf/asdfsadjfkds"
+        Authorization: Bearer b96a282883509d3d5d59f4b009613924b4eaeb4091c0701ea8e2394f79c1380e
 rules:
-  - Перед использованием методов платформы 1С 8.3.27 проверяй их точные сигнатуры и типы через 1c-platform-help.
-  - Перед изменением модулей конфигурации изучай метаданные, формы и граф вызовов через 1c-edt-workspace.
+  - Перед использованием методов платформы 1С 8.3.27 проверяй их точные сигнатуры и типы через MCP-сервер 1c-syntax-helper.
+  - Перед изменением модулей конфигурации изучай метаданные, формы и граф вызовов через MCP-сервер AI EDT.
+  - |
+    При использовании инструмента code_review из AI EDT соблюдай следующий алгоритм:
+    1. Никогда не запрашивай все замечания по большому модулю сразу — всегда ограничивай выборку параметрами severity (например, "error" или "warning"), диапазоном строк (startLine / endLine) или параметром limit (не более 15-20 записей за один вызов), чтобы JSON-ответ не обрезался.
+    2. Если первый вызов вернул статус выполнения в фоне и поле runKey — обязательно сделай повторный вызов code_review с передачей этого runKey и timeoutSeconds: 180, чтобы дождаться завершения анализа и получить массив findings.
+    3. Из полученного JSON-ответа извлекай и выводи пользователю поля из массива findings: line (номер строки), severity (критичность), rule (код правила) и message (описание ошибки).
+    4. Если даже с фильтром ответ обрезан или недоступен, прочитай последнюю запись из файла журнала D:\WorkData\DBs\EDT_Projects\MultonReturnOfGoods\.metadata\.plugins\ru.aiedt.mcp.server\call-history.jsonl через инструмент чтения файлов.
+  - |
+    Шпаргалка по инструментам MCP-сервера AI EDT (используй их вместо прямого редактирования XML/.mdo/.form файлов):
+    1. ПРОЕКТ И БД (project_admin):
+       - Список проектов: operation="list_projects"
+       - Список ИБ и привязка: operation="list_infobases" / "link_infobase"
+       - Обновить конфигурацию БД: operation="update_db"
+       - Запустить клиент 1С: operation="launch_client"
+    2. ПРОВЕРКА ОШИБОК И РЕВЬЮ:
+       - Штатные ошибки/предупреждения EDT (панель Ошибки): get_project_errors (указывай projectName и при необходимости objectFilter)
+       - Статический анализ BSL (186 правил): code_review (используй алгоритм выше)
+       - Поиск неиспользуемого кода: find_dead_code
+    3. ЧТЕНИЕ И ПОИСК МЕТАДАННЫХ:
+       - Структура и свойства объекта метаданных: inspect_metadata (или get_metadata_details)
+       - Поиск по тексту модулей BSL: code_search / search_in_code
+       - Поиск мест использования (ссылок на объект/реквизит/метод): find_references
+    4. ИЗМЕНЕНИЕ МЕТАДАННЫХ И ФОРМ:
+       - Создание/изменение объектов метаданных, реквизитов, ТЧ, измерений, ресурсов: используй специализированные инструменты метаданных AI EDT (не редактируй .mdo как текст)
+       - Управляемые и обычные формы: используй инструменты форм AI EDT и ordinary_forms
+       - Табличные документы (макеты MXL): mxl_workshop
+       - Расширения конфигурации: extension_workshop / extension_lifecycle
+       - Права и роли: security_audit
+    5. ПРАВИЛА РАБОТЫ:
+       - После изменения метаданных или модулей проверяй результат через get_project_errors перед обновлением БД.
